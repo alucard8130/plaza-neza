@@ -1,0 +1,2 @@
+Publicar (desde esta carpeta):  vercel --prod
+Ya viene ligada al proyecto plaza-neza (carpeta .vercel). Si pide login: vercel login
