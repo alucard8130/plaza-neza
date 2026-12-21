@@ -1,0 +1,10 @@
+Publicar (desde esta carpeta):  vercel --prod
+Ya viene ligada al proyecto plaza-neza (carpeta .vercel). Si pide login: vercel login
+
+--- ACTUALIZACIÓN 14-dic-2026: directorio editable ---
+El sitio ahora lee las tiendas desde Supabase (tablas pn_tiendas y pn_config del proyecto PaginaGESAC).
+Si Supabase no responde, usa el respaldo incluido en index.html.
+Para editar tiendas/promoción: Supabase > Table Editor > pn_tiendas / pn_config. Sin redeploy.
+
+--- 18-dic-2026: publicidad de SoftHeron ---
+Bloque "sh-ad" (antes del footer) + crédito con UTM en el pie. Para reutilizarlo en otros sitios copiar el CSS .sh-ad y el <aside class="sh-ad">.
