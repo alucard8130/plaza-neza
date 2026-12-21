@@ -16,3 +16,6 @@ Los espacios sin anuncios vigentes no se muestran. Imagenes: bucket publico "pn-
 --- 21-dic-2026: panel de anuncios ---
 admin.html (https://plaza-neza.vercel.app/admin.html): entrar con el usuario de Supabase Auth; permite crear, editar, pausar y borrar anuncios y subir la imagen. Solo los correos de la tabla pn_admins pueden escribir.
 Agregada franja SoftHeron en la cabecera (.sh-top).
+
+--- 21-dic-2026: galeria ---
+Seccion "Conoce Plaza Neza" (video + fotos). Archivos en /media. Para agregar fotos: copiarlas a media/ y anadir una linea {tipo:"foto",src:"/media/x.jpg",alt:"..."} en la lista MEDIOS de index.html.
