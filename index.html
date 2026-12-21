@@ -76,17 +76,22 @@ footer a{color:#fff}
 .sh-ad a.sh-btn{background:#c8ff00;color:#0a0c10;font-weight:800;text-decoration:none;border-radius:10px;padding:11px 16px;font-size:14px}
 .sh-ad+footer{margin-top:0}
 .sh-top{background:#0a0c10;color:#fff;font-size:13px}.sh-top .wrap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:34px;padding-top:4px;padding-bottom:4px;flex-wrap:wrap;text-align:center}.sh-top .sh-m{width:20px;height:20px;background:#c8ff00;color:#0a0c10;font-weight:800;font-size:10px;display:inline-flex;align-items:center;justify-content:center;clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,0 100%)}.sh-top a{color:#c8ff00;font-weight:700;text-decoration:none}.sh-top a:hover{text-decoration:underline}.sh-top em{font-style:normal;opacity:.55;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
-.medios{padding-top:22px}
-.galeria{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
-.gal-v{position:relative;width:min(100%,270px);aspect-ratio:478/850;border-radius:18px;overflow:hidden;background:#0e1a2b;box-shadow:0 8px 22px rgba(11,42,91,.22)}
-.gal-v video{width:100%;height:100%;object-fit:cover;display:block}
-.gal-v .snd{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;background:rgba(10,12,16,.72);color:#fff;font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer}
-.gal-f{width:min(100%,270px);aspect-ratio:4/3;border:0;padding:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:#e8edf5}
-.gal-f img{width:100%;height:100%;object-fit:cover;display:block}
-.visor{position:fixed;inset:0;background:rgba(5,10,20,.92);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.pop{position:fixed;inset:0;z-index:80;background:rgba(5,10,20,.82);display:flex;align-items:center;justify-content:center;padding:14px;opacity:0;transition:opacity .25s}
+.pop.on{opacity:1}
+.pop-c{position:relative;background:#fff;border-radius:20px;max-width:min(94vw,380px);max-height:94vh;overflow:auto;padding:14px 14px 16px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.pop-c h2{margin:2px 34px 10px 4px;font-size:17px}
+.pop-x{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:99px;background:#eef0f4;color:#16202e;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.pop-v{position:relative;border-radius:14px;overflow:hidden;background:#0e1a2b;aspect-ratio:478/850;max-height:68vh;margin:0 auto}
+.pop-v video{width:100%;height:100%;object-fit:cover;display:block}
+.pop-v .snd{position:absolute;right:10px;bottom:10px;border:0;border-radius:99px;background:rgba(10,12,16,.72);color:#fff;font-size:13px;font-weight:700;padding:8px 12px;cursor:pointer}
+.pop-f{display:flex;gap:8px;margin-top:10px;overflow-x:auto}
+.pop-f button{flex:0 0 96px;height:68px;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:#e8edf5}
+.pop-f img{width:100%;height:100%;object-fit:cover;display:block}
+.pop-cta{display:block;text-align:center;margin-top:12px;background:#cf4219;color:#fff;font-weight:700;border-radius:10px;padding:11px;text-decoration:none;font-size:15px}
+.pop-open{position:fixed;left:12px;bottom:12px;z-index:40;border:0;border-radius:99px;background:#0a4fa8;color:#fff;font-weight:700;font-size:14px;padding:10px 15px;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+.visor{position:fixed;inset:0;background:rgba(5,10,20,.94);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
 .visor img{max-width:100%;max-height:100%;border-radius:8px}
 .visor button{position:absolute;top:12px;right:14px;border:0;background:#fff;border-radius:99px;width:38px;height:38px;font-size:20px;cursor:pointer}
-@media(max-width:560px){.gal-v{width:100%;max-width:340px}}
 .ad-slot{margin:18px 0}
 .ad-slot .ad-et{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin:0 0 4px}
 .ad-slot .ad-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -117,8 +122,6 @@ footer a{color:#fff}
 <div class="wrap"><div class="ad-slot" id="ad-superior" hidden></div></div>
 
 <main class="wrap">
-  <section class="medios" id="medios"><h2 class="sec">Conoce Plaza Neza</h2><p class="sub">Un recorrido en video y fotos por tus tiendas favoritas.</p><div class="galeria" id="galeria"></div></section>
-
   <section id="anclas-sec"><h2 class="sec">Tiendas ancla</h2><p class="sub">Las marcas más conocidas de la plaza.</p><div class="anclas" id="anclas"></div></section>
 
   <section id="tiendas">
@@ -163,28 +166,40 @@ footer a{color:#fff}
 <noscript><div class="noscript">Activa JavaScript para ver el directorio de tiendas.</div></noscript>
 
 <script>
-/* Galería de videos y fotos. Para agregar más: copia el archivo a /media y añade una línea aquí. */
+/* Ventana emergente de video y fotos. Para agregar más: copia el archivo a /media y añade una línea en MEDIOS. */
 (function(){
+var TITULO='Conoce Plaza Neza';
 var MEDIOS=[
- {tipo:'video',src:'/media/recorrido-navidad.mp4',poster:'/media/recorrido-navidad.jpg',titulo:'Recorrido navideño por Plaza Neza'}
+ {tipo:'video',src:'/media/recorrido-plaza.mp4',poster:'/media/recorrido-plaza.jpg',titulo:'Recorrido por Plaza Neza'}
  /* ,{tipo:'foto',src:'/media/foto-01.jpg',alt:'Descripción de la foto'} */
 ];
-var g=document.getElementById('galeria');if(!g||!MEDIOS.length){var m=document.getElementById('medios');if(m)m.style.display='none';return}
+var vid=MEDIOS.filter(function(x){return x.tipo==='video'})[0],fotos=MEDIOS.filter(function(x){return x.tipo==='foto'});
+if(!vid&&!fotos.length)return;
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
-g.innerHTML=MEDIOS.map(function(x,i){
- if(x.tipo==='video')return '<div class="gal-v"><video src="'+esc(x.src)+'" poster="'+esc(x.poster)+'" muted loop playsinline autoplay preload="metadata" aria-label="'+esc(x.titulo)+'"></video><button class="snd" type="button" aria-label="Activar sonido">🔇 Sonido</button></div>';
- return '<button class="gal-f" type="button" data-i="'+i+'"><img loading="lazy" src="'+esc(x.src)+'" alt="'+esc(x.alt)+'"></button>'}).join('');
-g.querySelectorAll('.gal-v').forEach(function(box){
- var v=box.querySelector('video'),b=box.querySelector('.snd'),vis=false;
- var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
- v.addEventListener('play',function(){if(!vis){vis=true;ev('ver_video',{video:v.getAttribute('aria-label')})}});
- b.addEventListener('click',function(){v.muted=!v.muted;b.textContent=v.muted?'🔇 Sonido':'🔊 Silenciar';if(v.paused)v.play()});
- if('IntersectionObserver' in window){new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.35}).observe(box)}
-});
-g.addEventListener('click',function(e){var f=e.target.closest('.gal-f');if(!f)return;var x=MEDIOS[+f.getAttribute('data-i')];
- var d=document.createElement('div');d.className='visor';d.innerHTML='<img src="'+esc(x.src)+'" alt="'+esc(x.alt)+'"><button type="button" aria-label="Cerrar">×</button>';
- d.addEventListener('click',function(){d.remove()});document.body.appendChild(d);ev('ver_foto',{foto:x.alt||x.src})});
+var pop=null,antes=null;
+function abre(auto){
+ if(pop)return;antes=document.activeElement;
+ pop=document.createElement('div');pop.className='pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.setAttribute('aria-label',TITULO);
+ pop.innerHTML='<div class="pop-c"><button class="pop-x" type="button" aria-label="Cerrar">×</button><h2>'+esc(TITULO)+'</h2>'
+  +(vid?'<div class="pop-v"><video src="'+esc(vid.src)+'" poster="'+esc(vid.poster)+'" muted loop playsinline autoplay aria-label="'+esc(vid.titulo)+'"></video><button class="snd" type="button">🔇 Sonido</button></div>':'')
+  +(fotos.length?'<div class="pop-f">'+fotos.map(function(f,i){return '<button type="button" data-i="'+i+'"><img loading="lazy" src="'+esc(f.src)+'" alt="'+esc(f.alt)+'"></button>'}).join('')+'</div>':'')
+  +'<a class="pop-cta" href="#tiendas">Ver tiendas</a></div>';
+ document.body.appendChild(pop);document.body.style.overflow='hidden';
+ requestAnimationFrame(function(){pop.classList.add('on')});
+ var v=pop.querySelector('video');
+ if(v){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});var vis=false;v.addEventListener('play',function(){if(!vis){vis=true;ev('ver_video',{video:vid.titulo,origen:auto?'automatico':'boton'})}});
+  pop.querySelector('.snd').addEventListener('click',function(){v.muted=!v.muted;this.textContent=v.muted?'🔇 Sonido':'🔊 Silenciar';if(v.paused)v.play()})}
+ pop.addEventListener('click',function(e){
+  if(e.target===pop||e.target.closest('.pop-x')||e.target.closest('.pop-cta'))cierra();
+  var b=e.target.closest('.pop-f button');if(b){var x=fotos[+b.getAttribute('data-i')];var d=document.createElement('div');d.className='visor';d.innerHTML='<img src="'+esc(x.src)+'" alt="'+esc(x.alt)+'"><button type="button" aria-label="Cerrar">×</button>';d.addEventListener('click',function(){d.remove()});document.body.appendChild(d);ev('ver_foto',{foto:x.alt||x.src})}});
+ pop.querySelector('.pop-x').focus();
+}
+function cierra(){if(!pop)return;var v=pop.querySelector('video');if(v)v.pause();pop.remove();pop=null;document.body.style.overflow='';try{if(antes&&antes.focus)antes.focus()}catch(e){}}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra()});
+var bt=document.createElement('button');bt.type='button';bt.className='pop-open';bt.textContent='▶ Ver video';bt.addEventListener('click',function(){abre(false)});document.body.appendChild(bt);
+var visto=false;try{visto=sessionStorage.getItem('pn_pop')==='1'}catch(e){}
+if(!visto)setTimeout(function(){abre(true);try{sessionStorage.setItem('pn_pop','1')}catch(e){}},900);
 })();
 </script>
 <script id="datos" type="application/json">{"config":{"nombre":"Plaza Neza","nombre_largo":"Centro Comercial Plaza Neza","ciudad":"Nezahualcóyotl, Estado de México","slogan":"Todo lo que buscas, en un solo lugar","direccion":"Av. Gral. Lázaro Cárdenas 8, Rey Neza, C.P. 57809","horario_general":"Lunes a domingo, de 7:00 a 22:30 h","whatsapp_plaza":"525561364907","facebook_url":"https://www.facebook.com/share/1EvVmoXN8U/","maps_url":"https://www.google.com/maps/search/?api=1&query=Av.%20Gral.%20L%C3%A1zaro%20C%C3%A1rdenas%208%2C%20Rey%20Neza%2C%2057809%20Nezahualc%C3%B3yotl%2C%20M%C3%A9x.","promo":{"activa":true,"etiqueta":"Temporada navideña","titulo":"Navidad y Día de Reyes en Plaza Neza","texto":"Encuentra regalos, calzado, ropa y más en un solo lugar. Busca tu tienda y llega directo.","vigencia":""}},"tiendas":[{"nombre":"Armando's Pizza","categoria":"Comida","locales":"G-05","zona":"Pasillo G","estado":"ocupado"},{"nombre":"AT&T","categoria":"Telefonía y electrónica","locales":"E-04","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Barber La Popular","categoria":"Belleza y salud","locales":"C-20","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Barber Nails","categoria":"Belleza y salud","locales":"F-01 a F-02","zona":"Pasillo F","estado":"ocupado"},{"nombre":"Cafetería Barby","categoria":"Comida","locales":"G-01, G-03 a G-04","zona":"Pasillo G","estado":"ocupado"},{"nombre":"Casa Huerta","categoria":"Hogar y muebles","locales":"E-27","zona":"Pasillo E","estado":"ocupado"},{"nombre":"China King","categoria":"Comida","locales":"G-02","zona":"Pasillo G","estado":"ocupado"},{"nombre":"Colchones Dormimundo","categoria":"Hogar y muebles","locales":"E-17 a E-22","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Consupago","categoria":"Servicios","locales":"K-01","zona":"Pasillo K","estado":"ocupado"},{"nombre":"Cool Day","categoria":"Ropa y moda","locales":"J-01 a J-02","zona":"Pasillo J","estado":"ocupado"},{"nombre":"Coppel","categoria":"Tiendas ancla y bancos","foto":"/anclas/coppel.jpg","locales":"ANCLA-02","zona":"Zona de tiendas ancla","estado":"ocupado","nota":"Tienda y banco"},{"nombre":"Cuadros Galería Liz","categoria":"Regalos y diversos","locales":"D-19","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Depilación Elemental","categoria":"Belleza y salud","locales":"B-04","zona":"Pasillo B","estado":"ocupado"},{"nombre":"DHL Paquetería","categoria":"Servicios","locales":"A-09","zona":"Pasillo A","estado":"ocupado"},{"nombre":"El Castillo de la Moda Infantil","categoria":"Ropa y moda","locales":"D-17","zona":"Pasillo D","estado":"ocupado"},{"nombre":"El Itacate","categoria":"Comida","locales":"G-07","zona":"Pasillo G","estado":"ocupado"},{"nombre":"Elektra","categoria":"Tiendas ancla y bancos","foto":"/anclas/elektra.jpg","locales":"ANCLA-03","zona":"Zona de tiendas ancla","estado":"ocupado","nota":"Tienda y banco"},{"nombre":"Fraiche Perfumes y Esencias","categoria":"Belleza y salud","locales":"B-01","zona":"Pasillo B","estado":"ocupado"},{"nombre":"Gamer Zone","categoria":"Videojuegos","locales":"C-21","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Hit Place of Jeans","categoria":"Ropa y moda","locales":"D-10","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Hot Music","categoria":"Regalos y diversos","locales":"C-05","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Jakanic Sport","categoria":"Calzado","locales":"D-13, E-08","zona":"Pasillo D y E","estado":"ocupado"},{"nombre":"Joyería Mezroch","categoria":"Regalos y diversos","locales":"E-10","zona":"Pasillo E","estado":"ocupado"},{"nombre":"La Abejita","categoria":"Belleza y salud","locales":"A-05","zona":"Pasillo A","estado":"ocupado"},{"nombre":"La Casa del Perfume","categoria":"Belleza y salud","locales":"K-02","zona":"Pasillo K","estado":"ocupado"},{"nombre":"La Libélula","categoria":"Regalos y diversos","locales":"E-26","zona":"Pasillo E","estado":"ocupado"},{"nombre":"La Sala Ideal","categoria":"Hogar y muebles","locales":"C-06 a C-07","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Lavandería Ecoclean","categoria":"Servicios","locales":"A-10 a A-11","zona":"Pasillo A","estado":"ocupado"},{"nombre":"Macro Pay","categoria":"Telefonía y electrónica","locales":"I-05","zona":"Pasillo I","estado":"ocupado"},{"nombre":"Mami Toys Bag's","categoria":"Ropa y moda","locales":"E-14 a E-15","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Mochilas Rami Toys","categoria":"Ropa y moda","locales":"D-03 a D-04","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Movistar","categoria":"Telefonía y electrónica","locales":"E-12","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Novias Marisol","categoria":"Ropa y moda","locales":"D-16","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Nun Athleticos","categoria":"Ropa y moda","locales":"E-09","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Paletería La Michoacana","categoria":"Comida","locales":"J-09","zona":"Pasillo J","estado":"ocupado"},{"nombre":"Paletería Los Auténticos del Yogurt","categoria":"Comida","locales":"D-20","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Pollos Ray","categoria":"Comida","locales":"C-24 a C-25","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Productos de belleza","categoria":"Belleza y salud","locales":"A-06","zona":"Pasillo A","estado":"ocupado"},{"nombre":"Puro Huarache","categoria":"Comida","locales":"G-06","zona":"Pasillo G","estado":"ocupado"},{"nombre":"Reparaciones Casa Sansores","categoria":"Servicios","locales":"C-19","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Ropa Aditivo","categoria":"Ropa y moda","locales":"J-04","zona":"Pasillo J","estado":"ocupado"},{"nombre":"Ropa Brotherhood","categoria":"Ropa y moda","locales":"C-08","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Ropa Cklass","categoria":"Ropa y moda","locales":"J-08","zona":"Pasillo J","estado":"ocupado"},{"nombre":"Ropa Colors","categoria":"Ropa y moda","locales":"I-02 a I-03","zona":"Pasillo I","estado":"ocupado"},{"nombre":"Ropa Furor Shop","categoria":"Ropa y moda","locales":"B-09 a B-10","zona":"Pasillo B","estado":"ocupado"},{"nombre":"Ropa Líneas","categoria":"Ropa y moda","locales":"J-05 a J-07","zona":"Pasillo J","estado":"ocupado"},{"nombre":"Ropa Quarry","categoria":"Ropa y moda","locales":"E-06 a E-07","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Ropa XOJ","categoria":"Ropa y moda","locales":"I-04","zona":"Pasillo I","estado":"ocupado"},{"nombre":"Seguros GNP","categoria":"Servicios","locales":"E-01 a E-02, E-28","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Servicio León","categoria":"Hogar y muebles","locales":"E-25","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Shifu","categoria":"Regalos y diversos","locales":"A-03","zona":"Pasillo A","estado":"ocupado"},{"nombre":"Soriana","categoria":"Tiendas ancla y bancos","foto":"/anclas/soriana.jpg","locales":"ANCLA-01","zona":"Zona de tiendas ancla","estado":"ocupado","nota":"Tienda de autoservicio"},{"nombre":"Spa Mag Vela","categoria":"Belleza y salud","locales":"E-16","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Teléfonos y accesorios","categoria":"Telefonía y electrónica","locales":"D-18","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Trajes Alkalu","categoria":"Ropa y moda","locales":"J-03","zona":"Pasillo J","estado":"ocupado"},{"nombre":"Trajes Fashion Factory","categoria":"Ropa y moda","locales":"C-04","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Videojuegos: venta y reparación","categoria":"Videojuegos","locales":"A-04, D-21 a D-23","zona":"Pasillo A y D","estado":"ocupado"},{"nombre":"Zapatería Flexi","categoria":"Calzado","locales":"C-26 a C-29","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Zapatería Genova","categoria":"Calzado","locales":"D-05 a D-08, H-01 a H-03","zona":"Pasillo D y H","estado":"ocupado"},{"nombre":"Zapatería La Joya","categoria":"Calzado","locales":"C-01 a C-03","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Zapatería La Ribera","categoria":"Calzado","locales":"C-09 a C-18","zona":"Pasillo C","estado":"ocupado"},{"nombre":"Zapatería Stylo","categoria":"Calzado","locales":"A-07 a A-08","zona":"Pasillo A","estado":"ocupado"},{"nombre":"Zapatería Tenis Panam","categoria":"Calzado","locales":"E-11","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Zapatería Zona Cero","categoria":"Calzado","locales":"D-11 a D-12","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Óptica Devlyn","categoria":"Ópticas","locales":"D-01 a D-02","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Óptica Más Visión","categoria":"Ópticas","locales":"D-14 a D-15","zona":"Pasillo D","estado":"ocupado"},{"nombre":"Óptica París","categoria":"Ópticas","locales":"E-13","zona":"Pasillo E","estado":"ocupado"},{"nombre":"Óptica Tu Imagen","categoria":"Ópticas","locales":"B-08","zona":"Pasillo B","estado":"ocupado"},{"locales":"E-23 a E-24","zona":"Pasillo E","estado":"disponible"}]}</script>

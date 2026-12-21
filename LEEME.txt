@@ -19,3 +19,5 @@ Agregada franja SoftHeron en la cabecera (.sh-top).
 
 --- 21-dic-2026: galeria ---
 Seccion "Conoce Plaza Neza" (video + fotos). Archivos en /media. Para agregar fotos: copiarlas a media/ y anadir una linea {tipo:"foto",src:"/media/x.jpg",alt:"..."} en la lista MEDIOS de index.html.
+
+--- 21-dic-2026: la galeria ahora es ventana emergente (pop) con boton flotante "Ver video"; se muestra 1 vez por visita.
