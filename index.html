@@ -68,6 +68,19 @@ h2.sec{font-size:22px;margin:0 0 4px}.sub{color:var(--gris);margin:0 0 14px;font
 .info .card h3{font-size:16px}
 footer{margin-top:34px;background:#0e1a2b;color:#c9d3e3;padding:22px 0 30px;font-size:13px}
 footer a{color:#fff}
+.sh-ad{margin-top:34px;background:linear-gradient(135deg,#0a0c10 0%,#16202e 100%);color:#fff;padding:22px 0}
+.sh-ad .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.sh-ad .sh-mk{display:flex;align-items:center;gap:12px}
+.sh-ad .sh-logo{width:42px;height:42px;background:#c8ff00;color:#0a0c10;font-weight:800;display:flex;align-items:center;justify-content:center;clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,0 100%);font-size:17px}
+.sh-ad b{display:block;font-size:16px}.sh-ad small{display:block;opacity:.75;font-size:13px;margin-top:2px}
+.sh-ad a.sh-btn{background:#c8ff00;color:#0a0c10;font-weight:800;text-decoration:none;border-radius:10px;padding:11px 16px;font-size:14px}
+.sh-ad+footer{margin-top:0}
+.ad-slot{margin:18px 0}
+.ad-slot .ad-et{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gris);margin:0 0 4px}
+.ad-slot .ad-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.ad-card{display:block;background:#fff;border:1px solid var(--linea);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--tinta)}
+.ad-card img{display:block;width:100%;height:auto}
+.ad-card .ad-txt{padding:12px 14px}.ad-card b{display:block;font-size:16px}.ad-card span{display:block;font-size:13px;color:var(--gris);margin-top:2px}
 .ocultar{display:none!important}
 .noscript{padding:20px;text-align:center}
 </style>
@@ -88,6 +101,7 @@ footer a{color:#fff}
 </div></div>
 
 <div class="wrap" id="promo-caja"></div>
+<div class="wrap"><div class="ad-slot" id="ad-superior" hidden></div></div>
 
 <main class="wrap">
   <section id="anclas-sec"><h2 class="sec">Tiendas ancla</h2><p class="sub">Las marcas más conocidas de la plaza.</p><div class="anclas" id="anclas"></div></section>
@@ -101,6 +115,7 @@ footer a{color:#fff}
     <div class="vacio ocultar" id="vacio">No encontramos esa tienda. Prueba con otra palabra o quita los filtros.</div>
   </section>
 
+  <div class="ad-slot" id="ad-medio" hidden></div>
   <section id="promos-sec" class="ocultar"><h2 class="sec">Promociones</h2><div class="grid" id="promos"></div></section>
   <section id="eventos-sec" class="ocultar"><h2 class="sec">Eventos</h2><div class="grid" id="eventos"></div></section>
 
@@ -120,10 +135,15 @@ footer a{color:#fff}
   </section>
 </main>
 
+<div class="wrap"><div class="ad-slot" id="ad-pie" hidden></div></div>
+<aside class="sh-ad" aria-label="Publicidad de SoftHeron"><div class="wrap">
+  <div class="sh-mk"><div class="sh-logo" aria-hidden="true">SH</div><div><b>¿Quieres una página como esta para tu negocio?</b><small>SoftHeron · Sitios web y marketing digital con IA</small></div></div>
+  <a class="sh-btn" href="https://wa.me/525548822343?text=Hola%2C%20vi%20el%20sitio%20de%20Plaza%20Neza%20y%20me%20interesa%20una%20p%C3%A1gina%20para%20mi%20negocio" target="_blank" rel="noopener">Pide tu propuesta</a>
+</div></aside>
 <footer><div class="wrap">
   <div><b>Centro Comercial Plaza Neza</b> · Nezahualcóyotl, Estado de México</div>
   <div style="margin-top:6px;opacity:.8">La información de horarios y disponibilidad puede cambiar. Confírmala directamente con cada tienda.</div>
-  <div style="margin-top:10px;opacity:.7">Sitio desarrollado por <a href="https://devsoftheron.com.mx" target="_blank" rel="noopener">SoftHeron</a></div>
+  <div style="margin-top:10px;opacity:.7">Sitio desarrollado por <a href="https://devsoftheron.com.mx/marketing_digital_ia?utm_source=plaza-neza&amp;utm_medium=sitio&amp;utm_campaign=creditos" target="_blank" rel="noopener">SoftHeron</a></div>
 </div></footer>
 <noscript><div class="noscript">Activa JavaScript para ver el directorio de tiendas.</div></noscript>
 
@@ -209,6 +229,20 @@ function tarjetas(id,sec,arr,f){if(arr&&arr.length){$(sec).classList.remove('ocu
 tarjetas('promos','promos-sec',C.promociones,function(p){return '<article class="card"><div class="cat">'+esc(p.local||'')+'</div><h3>'+esc(p.titulo)+'</h3><div class="desc">'+esc(p.detalle||'')+'</div>'+(p.vigencia?'<div class="loc"><b>'+esc(p.vigencia)+'</b></div>':'')+'</article>'});
 tarjetas('eventos','eventos-sec',C.eventos,function(p){return '<article class="card"><div class="cat">'+esc(p.fecha||'')+'</div><h3>'+esc(p.titulo)+'</h3><div class="desc">'+esc(p.detalle||'')+'</div></article>'});
 }
+function anuncios(lista){
+ function esc(x){return (x||'').toString().replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function url(u){return /^https?:\/\//i.test(u||'')?u:''}
+ ['superior','medio','pie'].forEach(function(e){
+  var xs=lista.filter(function(a){return a.espacio===e}).sort(function(a,b){return (a.orden||0)-(b.orden||0)});
+  var el=document.getElementById('ad-'+e);if(!el||!xs.length)return;
+  el.innerHTML='<p class="ad-et">Publicidad</p><div class="ad-lista">'+xs.map(function(a){
+   var im=url(a.imagen_url),h=url(a.enlace);
+   var cuerpo=(im?'<img src="'+esc(im)+'" alt="'+esc(a.titulo||a.anunciante)+'" loading="lazy">':'')+((a.titulo||a.texto)&&!im?'<div class="ad-txt"><b>'+esc(a.titulo||a.anunciante)+'</b>'+(a.texto?'<span>'+esc(a.texto)+'</span>':'')+'</div>':'');
+   return h?'<a class="ad-card" data-a="'+esc(a.anunciante)+'" href="'+esc(h)+'" target="_blank" rel="sponsored noopener">'+cuerpo+'</a>':'<div class="ad-card">'+cuerpo+'</div>'}).join('')+'</div>';
+  el.hidden=false;
+ });
+ document.addEventListener('click',function(ev){var a=ev.target.closest('a.ad-card');if(a)try{if(window.gtag)gtag('event','click_anuncio',{anunciante:a.getAttribute('data-a')})}catch(x){}});
+}
 /* Directorio editable (Supabase). Si no responde, se usa el respaldo incluido en la página. */
 (function(){
 var D=JSON.parse(document.getElementById('datos').textContent);
@@ -216,12 +250,14 @@ var U='https://bzrwkaaprqhzoshpkeos.supabase.co/rest/v1/',K='sb_publishable_KasB
 var H={apikey:K,Authorization:'Bearer '+K};
 function pide(p){var c=new AbortController(),t=setTimeout(function(){c.abort()},4000);
  return fetch(U+p,{headers:H,signal:c.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw 0;return r.json()})}
-Promise.all([pide('pn_tiendas?select=*&order=id'),pide('pn_config?select=valor&clave=eq.config')]).then(function(r){
+var ads=[];
+Promise.all([pide('pn_tiendas?select=*&order=id'),pide('pn_config?select=valor&clave=eq.config'),pide('pn_anuncios?select=*&order=orden').catch(function(){return[]})]).then(function(r){
+ ads=r[2]||[];
  var f=['nombre','categoria','locales','zona','estado','nota','descripcion','horario','whatsapp','telefono','facebook','instagram','logo','foto'];
  var ts=r[0].map(function(x){var o={};f.forEach(function(k){if(x[k]!==null&&x[k]!==''&&x[k]!==undefined)o[k]=x[k]});return o});
  if(ts.length)D.tiendas=ts;
  if(r[1][0]&&r[1][0].valor)D.config=r[1][0].valor;
-}).catch(function(){}).then(function(){iniciar(D)});
+}).catch(function(){}).then(function(){iniciar(D);try{anuncios(ads)}catch(e){}});
 })();
 </script>
 </body>
