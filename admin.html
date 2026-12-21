@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administración de anuncios · Plaza Neza</title>
+<style>
+:root{--azul:#0a4fa8;--lima:#c8ff00;--negro:#0a0c10;--tinta:#16202e;--gris:#5b6778;--linea:#dde3ee;--fondo:#f3f5f9;--rojo:#c0341d;--verde:#0f7a5a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.4}
+header{background:var(--negro);color:#fff}
+header .in{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{font-size:17px}header small{opacity:.7;display:block;font-size:12px}
+.logo{display:inline-flex;width:30px;height:30px;background:var(--lima);color:var(--negro);font-weight:800;font-size:12px;align-items:center;justify-content:center;clip-path:polygon(0 0,75% 0,100% 25%,100% 100%,0 100%);margin-right:10px;vertical-align:middle}
+main{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:19px}
+label{display:block;font-size:13px;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;border:1px solid var(--linea);border-radius:10px;padding:10px;font:inherit;background:#fff;color:var(--tinta)}
+textarea{min-height:70px;resize:vertical}
+.fila{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.chk{display:flex;align-items:center;gap:8px;font-weight:600;margin-top:14px}.chk input{width:auto}
+button{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+.pri{background:var(--azul);color:#fff}.sec{background:#fff;border:1px solid var(--linea);color:var(--azul)}.pel{background:#fff;border:1px solid #f0c4bc;color:var(--rojo)}
+button:disabled{opacity:.55;cursor:wait}
+.msg{padding:10px 12px;border-radius:10px;font-size:14px;margin:10px 0}.ok{background:#e3f6ee;color:var(--verde)}.er{background:#fdeae6;color:var(--rojo)}
+.ayuda{font-size:12px;color:var(--gris);margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--linea);vertical-align:middle}
+th{font-size:12px;color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+td img{width:90px;height:34px;object-fit:cover;border-radius:6px;background:#eee;display:block}
+.tag{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700}
+.t-on{background:#e3f6ee;color:var(--verde)}.t-off{background:#eef0f4;color:var(--gris)}.t-venc{background:#fdeae6;color:var(--rojo)}
+.acc{display:flex;gap:6px;flex-wrap:wrap}.acc button{padding:6px 10px;font-size:13px}
+.tabla{overflow-x:auto}
+#prev{margin-top:12px;border:1px dashed var(--linea);border-radius:12px;padding:10px;display:none}
+#prev img{max-width:100%;max-height:160px;border-radius:8px;display:block}
+.ocultar{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in"><div><span class="logo" aria-hidden="true">SH</span><b>Anuncios de Plaza Neza</b><small>Panel de administración · SoftHeron</small></div><button class="sec ocultar" id="salir">Salir</button></div></header>
+<main>
+
+<section class="card" id="login">
+  <h2>Entrar</h2>
+  <form id="f-login" autocomplete="on">
+    <label for="em">Correo</label><input id="em" type="email" required autocomplete="username">
+    <label for="pw">Contraseña</label><input id="pw" type="password" required autocomplete="current-password">
+    <div id="m-login"></div>
+    <p><button class="pri" type="submit">Entrar</button></p>
+  </form>
+</section>
+
+<div id="panel" class="ocultar">
+  <section class="card">
+    <h2 id="t-form">Nuevo anuncio</h2>
+    <form id="f-ad">
+      <div class="fila">
+        <div><label for="espacio">Espacio</label>
+          <select id="espacio" required>
+            <option value="superior">Superior (arriba de las tiendas ancla)</option>
+            <option value="medio">Medio (entre secciones)</option>
+            <option value="pie">Pie (antes del final)</option>
+          </select></div>
+        <div><label for="anunciante">Anunciante (negocio o marca)</label><input id="anunciante" required maxlength="80"></div>
+      </div>
+      <label for="titulo">Título (máx. 8 palabras)</label><input id="titulo" required maxlength="90">
+      <label for="texto">Texto (1 o 2 líneas)</label><textarea id="texto" maxlength="220"></textarea>
+      <label for="imagen">Imagen o logo (JPG, PNG o WebP)</label>
+      <input id="imagen" type="file" accept="image/jpeg,image/png,image/webp">
+      <div class="ayuda">Mejor horizontal, ~1200×400. Se reduce y optimiza sola antes de subirla. Si editas y no eliges imagen nueva, se conserva la actual.</div>
+      <div id="prev"><img alt="Vista previa"></div>
+      <label for="enlace">Enlace al hacer clic (https://…)</label><input id="enlace" type="url" placeholder="https://wa.me/52…" maxlength="500">
+      <div class="fila">
+        <div><label for="desde">Desde</label><input id="desde" type="date"></div>
+        <div><label for="hasta">Hasta</label><input id="hasta" type="date"></div>
+        <div><label for="orden">Orden</label><input id="orden" type="number" value="0" step="1"></div>
+      </div>
+      <label class="chk"><input id="activo" type="checkbox" checked> Activo (marcar cuando el anunciante ya pagó)</label>
+      <div id="m-ad"></div>
+      <p><button class="pri" type="submit" id="guardar">Guardar anuncio</button> <button class="sec ocultar" type="button" id="cancelar">Cancelar edición</button></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Anuncios</h2>
+    <div class="tabla"><table>
+      <thead><tr><th>Imagen</th><th>Espacio</th><th>Anunciante</th><th>Vigencia</th><th>Estado</th><th></th></tr></thead>
+      <tbody id="lista"></tbody>
+    </table></div>
+    <p class="ayuda" id="vacio">Aún no hay anuncios.</p>
+  </section>
+</div>
+</main>
+
+<script>
+(function(){
+var U='https://bzrwkaaprqhzoshpkeos.supabase.co',K='sb_publishable_KasBEaMauD3hApv1N3rdBA_LcWLLiqv';
+var $=function(i){return document.getElementById(i)};
+var S=null,editId=null,editImg=null,filas=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function msg(id,t,ok){$(id).innerHTML=t?'<div class="msg '+(ok?'ok':'er')+'">'+esc(t)+'</div>':''}
+function guarda(s){S=s;try{s?localStorage.setItem('pn_admin',JSON.stringify(s)):localStorage.removeItem('pn_admin')}catch(e){}}
+function carga(){try{S=JSON.parse(localStorage.getItem('pn_admin')||'null')}catch(e){S=null}}
+
+function auth(path,body){return fetch(U+'/auth/v1/'+path,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error_description||j.msg||'Error');return j})})}
+function refresca(){if(!S||!S.refresh_token)return Promise.reject(new Error('sin sesion'));return auth('token?grant_type=refresh_token',{refresh_token:S.refresh_token}).then(function(j){guarda({access_token:j.access_token,refresh_token:j.refresh_token});return S})}
+function api(path,opt,reintento){
+  opt=opt||{};var h=opt.headers||{};h.apikey=K;h.Authorization='Bearer '+(S&&S.access_token);opt.headers=h;
+  return fetch(U+path,opt).then(function(r){
+    if(r.status===401&&!reintento){return refresca().then(function(){return api(path,opt,true)})}
+    if(!r.ok)return r.text().then(function(t){var m=t;try{m=JSON.parse(t).message||t}catch(e){}throw new Error(m)});
+    return r.status===204?null:r.text().then(function(t){return t?JSON.parse(t):null})});
+}
+
+function mostrar(dentro){$('login').classList.toggle('ocultar',dentro);$('panel').classList.toggle('ocultar',!dentro);$('salir').classList.toggle('ocultar',!dentro)}
+
+$('f-login').addEventListener('submit',function(e){e.preventDefault();msg('m-login','');
+  auth('token?grant_type=password',{email:$('em').value.trim(),password:$('pw').value}).then(function(j){guarda({access_token:j.access_token,refresh_token:j.refresh_token});$('pw').value='';entra()}).catch(function(x){msg('m-login','No se pudo entrar: '+x.message)})});
+$('salir').addEventListener('click',function(){guarda(null);mostrar(false)});
+
+function entra(){
+  api('/rest/v1/pn_anuncios?select=*&order=espacio,orden,id').then(function(r){filas=r||[];mostrar(true);dibuja()})
+  .catch(function(x){guarda(null);mostrar(false);msg('m-login','Sesión no válida o sin permiso de administrador. '+x.message)})}
+
+function estado(a){var h=new Date().toISOString().slice(0,10);
+  if(!a.activo)return '<span class="tag t-off">Pausado</span>';
+  if(a.hasta&&a.hasta<h)return '<span class="tag t-venc">Vencido</span>';
+  if(a.desde&&a.desde>h)return '<span class="tag t-off">Programado</span>';
+  return '<span class="tag t-on">Publicado</span>'}
+function dibuja(){
+  $('vacio').classList.toggle('ocultar',filas.length>0);
+  $('lista').innerHTML=filas.map(function(a){
+    return '<tr><td>'+(a.imagen_url?'<img src="'+esc(a.imagen_url)+'" alt="">':'')+'</td><td>'+esc(a.espacio)+'</td><td><b>'+esc(a.anunciante)+'</b><br><span class="ayuda">'+esc(a.titulo)+'</span></td><td>'+esc(a.desde||'—')+' → '+esc(a.hasta||'—')+'</td><td>'+estado(a)+'</td><td><div class="acc"><button class="sec" data-a="ed" data-id="'+a.id+'">Editar</button><button class="sec" data-a="tg" data-id="'+a.id+'">'+(a.activo?'Pausar':'Activar')+'</button><button class="pel" data-a="bo" data-id="'+a.id+'">Borrar</button></div></td></tr>'}).join('')}
+
+$('lista').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var id=+b.getAttribute('data-id'),a=filas.filter(function(x){return x.id===id})[0];if(!a)return;var k=b.getAttribute('data-a');
+  if(k==='ed')edita(a);
+  if(k==='tg')api('/rest/v1/pn_anuncios?id=eq.'+id,{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({activo:!a.activo})}).then(entra).catch(function(x){alert(x.message)});
+  if(k==='bo'&&confirm('¿Borrar el anuncio de '+a.anunciante+'? No se puede deshacer.'))api('/rest/v1/pn_anuncios?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}}).then(function(){return borraImg(a.imagen_url)}).then(entra).catch(function(x){alert(x.message)})});
+
+function borraImg(url){var m=(url||'').match(/\/storage\/v1\/object\/public\/pn-anuncios\/(.+)$/);if(!m)return Promise.resolve();return api('/storage/v1/object/pn-anuncios/'+m[1],{method:'DELETE'}).catch(function(){})}
+
+function limpia(){editId=null;editImg=null;$('f-ad').reset();$('activo').checked=true;$('orden').value=0;$('t-form').textContent='Nuevo anuncio';$('cancelar').classList.add('ocultar');$('prev').style.display='none';msg('m-ad','')}
+function edita(a){editId=a.id;editImg=a.imagen_url||null;
+  ['espacio','anunciante','titulo','texto','enlace','desde','hasta','orden'].forEach(function(k){$(k).value=a[k]==null?'':a[k]});$('activo').checked=!!a.activo;
+  $('t-form').textContent='Editar anuncio';$('cancelar').classList.remove('ocultar');
+  if(a.imagen_url){$('prev').style.display='block';$('prev').querySelector('img').src=a.imagen_url}else $('prev').style.display='none';
+  window.scrollTo({top:0,behavior:'smooth'})}
+$('cancelar').addEventListener('click',limpia);
+
+$('imagen').addEventListener('change',function(){var f=this.files[0];if(!f){return}$('prev').style.display='block';$('prev').querySelector('img').src=URL.createObjectURL(f)});
+
+function reduce(f){return new Promise(function(ok,no){var im=new Image();im.onload=function(){
+  var W=1200,w=im.width,h=im.height;if(w>W){h=Math.round(h*W/w);w=W}
+  var c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+  c.toBlob(function(b){b?ok(b):no(new Error('No se pudo procesar la imagen'))},'image/jpeg',.85)};
+  im.onerror=function(){no(new Error('Imagen no válida'))};im.src=URL.createObjectURL(f)})}
+function sube(blob){var nombre=Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+  return api('/storage/v1/object/pn-anuncios/'+nombre,{method:'POST',headers:{'Content-Type':'image/jpeg','x-upsert':'false'},body:blob}).then(function(){return U+'/storage/v1/object/public/pn-anuncios/'+nombre})}
+
+$('f-ad').addEventListener('submit',function(e){e.preventDefault();msg('m-ad','');
+  var en=$('enlace').value.trim();if(en&&!/^https:\/\//i.test(en)){msg('m-ad','El enlace debe empezar con https://');return}
+  if($('desde').value&&$('hasta').value&&$('hasta').value<$('desde').value){msg('m-ad','La fecha final es anterior a la inicial');return}
+  var btn=$('guardar');btn.disabled=true;btn.textContent='Guardando…';
+  var f=$('imagen').files[0],viejo=editImg;
+  var p=f?reduce(f).then(sube):Promise.resolve(editImg);
+  p.then(function(url){
+    var d={espacio:$('espacio').value,anunciante:$('anunciante').value.trim(),titulo:$('titulo').value.trim(),texto:$('texto').value.trim()||null,imagen_url:url||null,enlace:en||null,orden:parseInt($('orden').value,10)||0,desde:$('desde').value||null,hasta:$('hasta').value||null,activo:$('activo').checked};
+    var req=editId?api('/rest/v1/pn_anuncios?id=eq.'+editId,{method:'PATCH',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)}):api('/rest/v1/pn_anuncios',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)});
+    return req.then(function(){if(f&&editId&&viejo&&viejo!==url)return borraImg(viejo)})})
+  .then(function(){limpia();msg('m-ad','Anuncio guardado. Ya aparece en el sitio si está activo y dentro de sus fechas.',true);return entra()})
+  .catch(function(x){msg('m-ad','No se pudo guardar: '+x.message)})
+  .then(function(){btn.disabled=false;btn.textContent='Guardar anuncio'})});
+
+carga();if(S&&S.access_token)entra();
+})();
+</script>
+</body>
+</html>

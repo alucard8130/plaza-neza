@@ -12,3 +12,7 @@ Bloque "sh-ad" (antes del footer) + crédito con UTM en el pie. Para reutilizarl
 --- 18-dic-2026: espacios de anuncios de terceros ---
 Tabla Supabase pn_anuncios (espacio: superior | medio | pie). Campos: anunciante, titulo, texto, imagen_url, enlace, orden, desde, hasta, activo.
 Los espacios sin anuncios vigentes no se muestran. Imagenes: bucket publico "pn-anuncios" de Supabase Storage.
+
+--- 21-dic-2026: panel de anuncios ---
+admin.html (https://plaza-neza.vercel.app/admin.html): entrar con el usuario de Supabase Auth; permite crear, editar, pausar y borrar anuncios y subir la imagen. Solo los correos de la tabla pn_admins pueden escribir.
+Agregada franja SoftHeron en la cabecera (.sh-top).
