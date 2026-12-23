@@ -27,3 +27,6 @@ Seccion "Conoce Plaza Neza" (video + fotos). Archivos en /media. Para agregar fo
 --- 21-dic-2026: bloque GESAC con 6 productos (Condominios, Campus, Leasing, GymFacil, Mantenimientos, Checa).
 
 --- 22-dic-2026: GESAC ahora es pagina extra /gesac.html (enlace en menu y pie). Plantilla reutilizable: gesac.html
+
+--- 22-dic-2026: encuestas ---
+encuesta.html (visitantes y locatarios: ?t=locatario). Respuestas en Supabase pn_encuestas (solo el administrador las lee). Resultados y CSV en admin.html. QR y carteles aparte. Enlaces en menu y pie.

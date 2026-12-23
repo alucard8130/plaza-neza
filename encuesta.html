@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu opinión cuenta · Plaza Neza</title>
+<meta name="description" content="Cuéntanos qué te gusta y qué podemos mejorar en Centro Comercial Plaza Neza. Toma menos de un minuto.">
+<meta name="theme-color" content="#0a4fa8">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{--azul:#0a4fa8;--azul-osc:#0b2a5b;--acento:#cf4219;--fondo:#fbf3e4;--tinta:#16202e;--gris:#5b6778;--linea:#dde3ee;--verde:#0f7a5a;--lima:#c8ff00}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.45;-webkit-text-size-adjust:100%}
+header.top{background:var(--azul);color:#fff}
+header.top .in{max-width:640px;margin:0 auto;padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
+header.top a.v{color:#fff;font-size:14px;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{margin:6px 0 4px;font-size:clamp(24px,6vw,30px);line-height:1.15}
+.sub{margin:0 0 16px;color:var(--gris);font-size:15px}
+.sel{display:flex;gap:8px;margin-bottom:14px}
+.sel button{flex:1;border:1px solid var(--linea);background:#fff;border-radius:12px;padding:10px;font:inherit;font-weight:700;cursor:pointer;color:var(--tinta)}
+.sel button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+form{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:18px}
+fieldset{border:0;margin:0 0 18px;padding:0}
+legend,label.q{display:block;font-weight:700;margin:0 0 8px;font-size:16px;padding:0}
+.hint{font-weight:400;color:var(--gris);font-size:13px}
+.caras{display:flex;gap:8px}
+.caras button{flex:1;border:2px solid var(--linea);background:#fff;border-radius:14px;padding:10px 0;font-size:28px;line-height:1;cursor:pointer}
+.caras button small{display:block;font-size:11px;color:var(--gris);margin-top:4px;font-weight:600}
+.caras button[aria-pressed=true]{border-color:var(--azul);background:#eaf2ff}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f6}
+.fila:last-child{border-bottom:0}
+.fila span.n{font-size:15px}
+.est{display:flex;gap:2px}
+.est button{border:0;background:none;font-size:26px;line-height:1;color:#cfd6e3;cursor:pointer;padding:2px 3px}
+.est button.on{color:#f6a21e}
+select,input[type=text],textarea{width:100%;border:1px solid var(--linea);border-radius:10px;padding:11px;font:inherit;background:#fff;color:var(--tinta)}
+textarea{min-height:80px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--linea);background:#fff;border-radius:99px;padding:8px 13px;font:inherit;font-size:14px;cursor:pointer;color:var(--tinta)}
+.chips button[aria-pressed=true]{background:var(--azul);color:#fff;border-color:var(--azul)}
+.cont{background:#f5f8fd;border-radius:12px;padding:12px;margin-top:6px}
+.cont label.ck{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:8px}
+.enviar{width:100%;border:0;border-radius:12px;background:var(--acento);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:14px;cursor:pointer}
+.enviar:disabled{opacity:.6;cursor:wait}
+.msg{padding:10px 12px;border-radius:10px;font-size:14px;margin:0 0 12px;display:none}
+.msg.er{display:block;background:#fdeae6;color:#c0341d}
+.gracias{display:none;text-align:center;background:#fff;border:1px solid var(--linea);border-radius:18px;padding:28px 18px}
+.gracias .g{font-size:46px}
+.gracias h2{margin:6px 0}
+.btn{display:inline-block;margin-top:10px;border-radius:10px;padding:12px 18px;background:var(--azul);color:#fff;font-weight:700;text-decoration:none}
+details{margin-top:12px;font-size:12.5px;color:var(--gris)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{max-width:640px;margin:0 auto;padding:0 16px 30px;text-align:center;font-size:12px;color:var(--gris)}
+footer a{color:var(--azul)}
+.ocultar{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><a class="marca" href="/"><img src="/logo.svg" alt="" width="30" height="33"><span>Plaza Neza</span></a><a class="v" href="/">← Volver</a></div></header>
+
+<main>
+  <h1>Tu opinión cuenta</h1>
+  <p class="sub">Ayúdanos a mejorar la plaza. Toma menos de un minuto y es anónima.</p>
+
+  <div class="sel" role="group" aria-label="Tipo de encuesta">
+    <button type="button" id="b-vis" aria-pressed="true">Soy visitante</button>
+    <button type="button" id="b-loc" aria-pressed="false">Tengo un local</button>
+  </div>
+
+  <form id="f" novalidate>
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="hp" aria-hidden="true"><label>No llenar<input type="text" id="web" tabindex="-1" autocomplete="off"></label></div>
+
+    <fieldset>
+      <legend id="q1">¿Qué tan satisfecho estás con la plaza?</legend>
+      <div class="caras" id="sat" role="group" aria-labelledby="q1">
+        <button type="button" data-v="1" aria-pressed="false">😞<small>Mal</small></button>
+        <button type="button" data-v="2" aria-pressed="false">🙁<small>Regular</small></button>
+        <button type="button" data-v="3" aria-pressed="false">😐<small>Bien</small></button>
+        <button type="button" data-v="4" aria-pressed="false">🙂<small>Muy bien</small></button>
+        <button type="button" data-v="5" aria-pressed="false">😍<small>Excelente</small></button>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Califica estos puntos <span class="hint">(opcional)</span></legend>
+      <div id="rubros"></div>
+    </fieldset>
+
+    <div id="bloque-vis">
+      <fieldset>
+        <label class="q" for="frec">¿Con qué frecuencia nos visitas?</label>
+        <select id="frec"><option value="">Elige una opción</option><option>Es mi primera vez</option><option>Cada semana o más</option><option>Cada 15 días</option><option>Una vez al mes</option><option>Ocasionalmente</option></select>
+      </fieldset>
+      <fieldset>
+        <legend>¿A qué vienes normalmente? <span class="hint">(puedes elegir varias)</span></legend>
+        <div class="chips" id="motivos">
+          <button type="button" aria-pressed="false">Compras de ropa y calzado</button>
+          <button type="button" aria-pressed="false">Comer</button>
+          <button type="button" aria-pressed="false">Trámites y servicios</button>
+          <button type="button" aria-pressed="false">Pasear en familia</button>
+          <button type="button" aria-pressed="false">Otro</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <label class="q" for="falta">¿Qué tienda o servicio te gustaría encontrar aquí?</label>
+        <input type="text" id="falta" maxlength="160" placeholder="Ej. una farmacia, un cajero, una cafetería…">
+      </fieldset>
+    </div>
+
+    <div class="ocultar" id="bloque-loc">
+      <fieldset>
+        <label class="q" for="ventas">Comparado con hace un año, tus ventas están…</label>
+        <select id="ventas"><option value="">Elige una opción</option><option>Mejor</option><option>Igual</option><option>Peor</option><option>Todavía no cumplo un año</option></select>
+      </fieldset>
+      <fieldset>
+        <label class="q" for="serv">¿Qué servicio o apoyo necesitas de la administración?</label>
+        <input type="text" id="serv" maxlength="160" placeholder="Ej. más publicidad, mejor señalización, eventos…">
+      </fieldset>
+    </div>
+
+    <fieldset>
+      <label class="q" for="coment">¿Qué mejorarías? <span class="hint">(opcional)</span></label>
+      <textarea id="coment" maxlength="800" placeholder="Cuéntanos con tus palabras"></textarea>
+    </fieldset>
+
+    <fieldset class="cont">
+      <label class="ck"><input type="checkbox" id="quiere"> <span>Quiero que me contacten con novedades o para dar seguimiento a mi opinión.</span></label>
+      <div id="caja-cont" class="ocultar"><input type="text" id="contacto" maxlength="120" placeholder="Tu nombre y WhatsApp o correo"></div>
+    </fieldset>
+
+    <button class="enviar" id="enviar" type="submit">Enviar mi opinión</button>
+    <details><summary>Aviso de privacidad</summary><p>Las respuestas son anónimas y se usan solo para mejorar Centro Comercial Plaza Neza. Si decides dejar tus datos de contacto, solo se usarán para contactarte sobre esta encuesta o novedades de la plaza, y puedes pedir que los borremos en cualquier momento.</p></details>
+  </form>
+
+  <section class="gracias" id="gracias" aria-live="polite">
+    <div class="g">🎉</div>
+    <h2>¡Gracias por tu opinión!</h2>
+    <p>Nos ayuda a hacer de Plaza Neza un mejor lugar.</p>
+    <a class="btn" href="/">Ver el directorio de tiendas</a>
+  </section>
+</main>
+<footer>Encuesta realizada con tecnología de <a href="https://devsoftheron.com.mx/?utm_source=plaza-neza&amp;utm_medium=encuesta&amp;utm_campaign=creditos" target="_blank" rel="noopener">SoftHeron</a></footer>
+
+<script>
+(function(){
+var U='https://bzrwkaaprqhzoshpkeos.supabase.co/rest/v1/pn_encuestas',K='sb_publishable_KasBEaMauD3hApv1N3rdBA_LcWLLiqv';
+var $=function(i){return document.getElementById(i)};
+var qs=new URLSearchParams(location.search);
+var tipo=qs.get('t')==='locatario'?'locatario':'visitante';
+var fuente=(qs.get('f')||'web').replace(/[^a-z0-9_-]/gi,'').slice(0,20)||'web';
+var sat=0,cal={};
+var RUBROS={
+ visitante:[['limpieza','Limpieza'],['seguridad','Seguridad'],['estacionamiento','Estacionamiento'],['variedad','Variedad de tiendas'],['precios','Precios'],['atencion','Atención en las tiendas']],
+ locatario:[['afluencia','Afluencia de clientes'],['limpieza','Limpieza'],['seguridad','Seguridad'],['mantenimiento','Mantenimiento de instalaciones'],['comunicacion','Comunicación con la administración'],['promocion','Publicidad y promoción de la plaza']]
+};
+function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+
+function pinta(){
+  $('b-vis').setAttribute('aria-pressed',tipo==='visitante');$('b-loc').setAttribute('aria-pressed',tipo==='locatario');
+  $('bloque-vis').classList.toggle('ocultar',tipo!=='visitante');$('bloque-loc').classList.toggle('ocultar',tipo!=='locatario');
+  $('q1').textContent=tipo==='visitante'?'¿Qué tan satisfecho estás con la plaza?':'¿Qué tan satisfecho estás con la plaza y su administración?';
+  cal={};
+  $('rubros').innerHTML=RUBROS[tipo].map(function(r){return '<div class="fila"><span class="n">'+esc(r[1])+'</span><div class="est" data-k="'+r[0]+'">'+[1,2,3,4,5].map(function(i){return '<button type="button" data-v="'+i+'" aria-label="'+i+' de 5">★</button>'}).join('')+'</div></div>'}).join('');
+}
+pinta();
+$('b-vis').onclick=function(){tipo='visitante';pinta()};
+$('b-loc').onclick=function(){tipo='locatario';pinta()};
+
+$('sat').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;sat=+b.getAttribute('data-v');[].forEach.call($('sat').children,function(x){x.setAttribute('aria-pressed',x===b)})});
+$('rubros').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var d=b.parentNode,k=d.getAttribute('data-k'),v=+b.getAttribute('data-v');cal[k]=v;[].forEach.call(d.children,function(x){x.classList.toggle('on',+x.getAttribute('data-v')<=v)})});
+$('motivos').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+$('quiere').onchange=function(){$('caja-cont').classList.toggle('ocultar',!this.checked)};
+
+function error(t){var m=$('msg');m.textContent=t;m.className='msg er';m.scrollIntoView({behavior:'smooth',block:'center'})}
+
+$('f').addEventListener('submit',function(e){e.preventDefault();$('msg').className='msg';
+  if($('web').value)return;                               /* campo trampa: los robots lo llenan */
+  if(!sat){error('Elige qué tan satisfecho estás (las caritas de arriba).');return}
+  var clave='pn_enc_'+tipo,ult=0;try{ult=+localStorage.getItem(clave)||0}catch(x){}
+  if(Date.now()-ult<12*3600*1000){error('Ya recibimos tu opinión hoy. ¡Gracias! Puedes volver a participar mañana.');return}
+  var r={calificaciones:cal};
+  if(tipo==='visitante'){
+    if($('frec').value)r.frecuencia=$('frec').value;
+    var mot=[].filter.call($('motivos').children,function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return b.textContent});
+    if(mot.length)r.motivos=mot;
+    if($('falta').value.trim())r.falta=$('falta').value.trim().slice(0,160);
+  }else{
+    if($('ventas').value)r.ventas=$('ventas').value;
+    if($('serv').value.trim())r.servicio=$('serv').value.trim().slice(0,160);
+  }
+  var quiere=$('quiere').checked,cont=$('contacto').value.trim();
+  if(quiere&&!cont){error('Escribe tu nombre y WhatsApp o correo, o desmarca la casilla de contacto.');return}
+  var body={tipo:tipo,satisfaccion:sat,respuestas:r,comentario:$('coment').value.trim().slice(0,800)||null,quiere_contacto:quiere,contacto:quiere?cont.slice(0,120):null,fuente:fuente};
+  var btn=$('enviar');btn.disabled=true;btn.textContent='Enviando…';
+  fetch(U,{method:'POST',headers:{apikey:K,Authorization:'Bearer '+K,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(body)})
+  .then(function(res){if(!res.ok)throw new Error('http '+res.status);
+    try{localStorage.setItem(clave,String(Date.now()))}catch(x){}
+    ev('encuesta_enviada',{tipo:tipo,satisfaccion:sat,fuente:fuente});
+    $('f').classList.add('ocultar');document.querySelector('.sel').classList.add('ocultar');document.querySelector('.sub').classList.add('ocultar');document.querySelector('h1').classList.add('ocultar');
+    $('gracias').style.display='block';window.scrollTo(0,0)})
+  .catch(function(){error('No pudimos enviar tu opinión. Revisa tu conexión e inténtalo de nuevo.');btn.disabled=false;btn.textContent='Enviar mi opinión'});
+});
+ev('encuesta_vista',{tipo:tipo,fuente:fuente});
+})();
+</script>
+</body>
+</html>

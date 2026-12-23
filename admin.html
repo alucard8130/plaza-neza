@@ -36,6 +36,10 @@ td img{width:90px;height:34px;object-fit:cover;border-radius:6px;background:#eee
 .tabla{overflow-x:auto}
 #prev{margin-top:12px;border:1px dashed var(--linea);border-radius:12px;padding:10px;display:none}
 #prev img{max-width:100%;max-height:160px;border-radius:8px;display:block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:6px 0 12px}
+.kpi{background:#f5f8fd;border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:24px;color:var(--azul)}.kpi span{font-size:12px;color:var(--gris)}
+.barra{height:8px;background:#eef1f6;border-radius:99px;overflow:hidden;margin-top:3px}.barra i{display:block;height:100%;background:#f6a21e}
+.coment{border-top:1px solid var(--linea);padding:8px 0;font-size:14px;color:var(--tinta)}.coment small{color:var(--gris)}
 .ocultar{display:none!important}
 </style>
 </head>
@@ -92,6 +96,15 @@ td img{width:90px;height:34px;object-fit:cover;border-radius:6px;background:#eee
     </table></div>
     <p class="ayuda" id="vacio">Aún no hay anuncios.</p>
   </section>
+  <section class="card" id="enc">
+    <h2>Resultados de encuestas</h2>
+    <div class="fila">
+      <div><label for="e-tipo">Tipo</label><select id="e-tipo"><option value="">Todas</option><option value="visitante">Visitantes</option><option value="locatario">Locatarios</option></select></div>
+      <div><label for="e-dias">Periodo</label><select id="e-dias"><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option><option value="365">Último año</option><option value="0">Todo</option></select></div>
+    </div>
+    <div id="e-res" class="ayuda" style="margin-top:12px">Cargando…</div>
+    <p><button class="sec" type="button" id="e-csv">Descargar CSV</button></p>
+  </section>
 </div>
 </main>
 
@@ -122,7 +135,7 @@ $('f-login').addEventListener('submit',function(e){e.preventDefault();msg('m-log
 $('salir').addEventListener('click',function(){guarda(null);mostrar(false)});
 
 function entra(){
-  api('/rest/v1/pn_anuncios?select=*&order=espacio,orden,id').then(function(r){filas=r||[];mostrar(true);dibuja()})
+  api('/rest/v1/pn_anuncios?select=*&order=espacio,orden,id').then(function(r){filas=r||[];mostrar(true);dibuja();cargaEnc()})
   .catch(function(x){guarda(null);mostrar(false);msg('m-login','Sesión no válida o sin permiso de administrador. '+x.message)})}
 
 function estado(a){var h=new Date().toISOString().slice(0,10);
@@ -173,6 +186,34 @@ $('f-ad').addEventListener('submit',function(e){e.preventDefault();msg('m-ad',''
   .then(function(){limpia();msg('m-ad','Anuncio guardado. Ya aparece en el sitio si está activo y dentro de sus fechas.',true);return entra()})
   .catch(function(x){msg('m-ad','No se pudo guardar: '+x.message)})
   .then(function(){btn.disabled=false;btn.textContent='Guardar anuncio'})});
+
+
+/* ---- Encuestas ---- */
+var enc=[];
+function cargaEnc(){
+  var dias=+$('e-dias').value,tipo=$('e-tipo').value,q='/rest/v1/pn_encuestas?select=*&order=created_at.desc&limit=2000';
+  if(dias){q+='&created_at=gte.'+encodeURIComponent(new Date(Date.now()-dias*864e5).toISOString())}
+  if(tipo)q+='&tipo=eq.'+tipo;
+  api(q).then(function(r){enc=r||[];pintaEnc()}).catch(function(x){$('e-res').textContent='No se pudieron cargar: '+x.message})}
+function pintaEnc(){
+  if(!enc.length){$('e-res').innerHTML='Aún no hay respuestas en este periodo.';return}
+  var n=enc.length,prom=enc.reduce(function(a,x){return a+x.satisfaccion},0)/n,tot={},cnt={},com=[],cont=0;
+  enc.forEach(function(x){var c=(x.respuestas&&x.respuestas.calificaciones)||{};Object.keys(c).forEach(function(k){tot[k]=(tot[k]||0)+c[k];cnt[k]=(cnt[k]||0)+1});
+    if(x.comentario||(x.respuestas&&(x.respuestas.falta||x.respuestas.servicio)))com.push(x);if(x.quiere_contacto)cont++});
+  var NOM={limpieza:'Limpieza',seguridad:'Seguridad',estacionamiento:'Estacionamiento',variedad:'Variedad de tiendas',precios:'Precios',atencion:'Atención en tiendas',afluencia:'Afluencia',mantenimiento:'Mantenimiento',comunicacion:'Comunicación con administración',promocion:'Publicidad y promoción'};
+  var filas=Object.keys(tot).sort(function(a,b){return tot[a]/cnt[a]-tot[b]/cnt[b]}).map(function(k){var v=tot[k]/cnt[k];return '<div style="margin:8px 0;color:#16202e;font-size:14px"><div style="display:flex;justify-content:space-between"><span>'+esc(NOM[k]||k)+'</span><b>'+v.toFixed(1)+' / 5</b></div><div class="barra"><i style="width:'+(v/5*100)+'%"></i></div></div>'}).join('');
+  var ult=com.slice(0,15).map(function(x){var r=x.respuestas||{},t=[];if(x.comentario)t.push(esc(x.comentario));if(r.falta)t.push('<b>Les falta:</b> '+esc(r.falta));if(r.servicio)t.push('<b>Piden:</b> '+esc(r.servicio));
+    return '<div class="coment">'+t.join('<br>')+'<br><small>'+esc(x.tipo)+' · '+esc(new Date(x.created_at).toLocaleDateString('es-MX'))+' · '+x.satisfaccion+'/5'+(x.quiere_contacto?' · contacto: '+esc(x.contacto||''):'')+'</small></div>'}).join('');
+  $('e-res').innerHTML='<div class="kpis"><div class="kpi"><b>'+n+'</b><span>respuestas</span></div><div class="kpi"><b>'+prom.toFixed(1)+'</b><span>satisfacción (de 5)</span></div><div class="kpi"><b>'+cont+'</b><span>piden contacto</span></div></div>'+
+    '<p style="margin:10px 0 0;font-weight:700;color:#16202e">Calificación por rubro (de menor a mayor)</p>'+filas+
+    '<p style="margin:14px 0 0;font-weight:700;color:#16202e">Últimos comentarios</p>'+(ult||'<div class="coment">Sin comentarios todavía.</div>')}
+$('e-tipo').addEventListener('change',cargaEnc);$('e-dias').addEventListener('change',cargaEnc);
+$('e-csv').addEventListener('click',function(){
+  if(!enc.length){alert('No hay datos para descargar.');return}
+  function c(v){v=v==null?'':String(v).replace(/"/g,'""');return '"'+v+'"'}
+  var h=['fecha','tipo','satisfaccion','comentario','respuestas','quiere_contacto','contacto','fuente'];
+  var rows=enc.map(function(x){return [x.created_at,x.tipo,x.satisfaccion,x.comentario,JSON.stringify(x.respuestas),x.quiere_contacto,x.contacto,x.fuente].map(c).join(',')});
+  var b=new Blob(['\ufeff'+h.join(',')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='encuestas-plaza-neza.csv';a.click()});
 
 carga();if(S&&S.access_token)entra();
 })();
