@@ -89,6 +89,11 @@ footer a{color:#fff}
 .pop-f img{width:100%;height:100%;object-fit:cover;display:block}
 .pop-cta{display:block;text-align:center;margin-top:12px;background:#cf4219;color:#fff;font-weight:700;border-radius:10px;padding:11px;text-decoration:none;font-size:15px}
 .pop-open{position:fixed;left:12px;bottom:12px;z-index:40;border:0;border-radius:99px;background:#0a4fa8;color:#fff;font-weight:700;font-size:14px;padding:10px 15px;box-shadow:0 6px 18px rgba(0,0,0,.3);cursor:pointer}
+.pop-open{animation:pnpulso 2.4s ease-out infinite}
+.enc-open{position:fixed;right:12px;bottom:12px;z-index:40;border-radius:99px;background:#d4401a;color:#fff;font-weight:700;font-size:14px;padding:10px 15px;box-shadow:0 6px 18px rgba(0,0,0,.3);text-decoration:none;animation:pnpulso2 2.4s ease-out infinite .6s}
+@keyframes pnpulso{0%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 0 rgba(10,79,168,.55)}70%,100%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 14px rgba(10,79,168,0)}}
+@keyframes pnpulso2{0%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 0 rgba(212,64,26,.55)}70%,100%{box-shadow:0 6px 18px rgba(0,0,0,.3),0 0 0 14px rgba(212,64,26,0)}}
+@media(prefers-reduced-motion:reduce){.pop-open,.enc-open{animation:none}}
 .visor{position:fixed;inset:0;background:rgba(5,10,20,.94);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
 .visor img{max-width:100%;max-height:100%;border-radius:8px}
 .visor button{position:absolute;top:12px;right:14px;border:0;background:#fff;border-radius:99px;width:38px;height:38px;font-size:20px;cursor:pointer}
@@ -199,6 +204,7 @@ function abre(auto){
 function cierra(){if(!pop)return;var v=pop.querySelector('video');if(v)v.pause();pop.remove();pop=null;document.body.style.overflow='';try{if(antes&&antes.focus)antes.focus()}catch(e){}}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')cierra()});
 var bt=document.createElement('button');bt.type='button';bt.className='pop-open';bt.textContent='▶ Ver video';bt.addEventListener('click',function(){abre(false)});document.body.appendChild(bt);
+var eb=document.createElement('a');eb.className='enc-open';eb.href='/encuesta.html';eb.textContent='⭐ Danos tu opinión';eb.addEventListener('click',function(){ev('click_encuesta_boton',{})});document.body.appendChild(eb);
 var visto=false;try{visto=sessionStorage.getItem('pn_pop')==='1'}catch(e){}
 if(!visto)setTimeout(function(){abre(true);try{sessionStorage.setItem('pn_pop','1')}catch(e){}},900);
 })();
